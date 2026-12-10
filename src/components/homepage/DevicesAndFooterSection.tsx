@@ -245,7 +245,8 @@ export function DevicesAndFooterSection() {
           </div>
         </section>
 
-        <footer className="hp-footer">
+        <footer className="hp-footer" aria-label="Site footer">
+          <div className="hp-footer-topline" aria-hidden="true" />
           <div className="hp-shell hp-footer-grid">
             <div className="hp-footer-brand">
               <Brand light />
@@ -253,37 +254,50 @@ export function DevicesAndFooterSection() {
                 Explore 3D printing, practical product creation and entrepreneurial opportunities
                 built for makers and creators.
               </p>
+              <span className="hp-footer-pill">
+                <span className="hp-footer-dot" aria-hidden="true" />
+                4-Hour Intensive • Practical 3D Printing
+              </span>
             </div>
             <div>
               <b>Programs</b>
               <a href="#journey">Learning Journey</a>
               <a href="#journey">Design &amp; CAD</a>
               <a href="#journey">Print &amp; Create</a>
+              <a href="#audience">Who It&apos;s For</a>
             </div>
             <div>
               <b>Resources</b>
               <a href="#tools">Tools &amp; Technology</a>
               <a href="#journey">Material Guide</a>
-            </div>
-            <div>
-              <b>Explore</b>
-              <a href="#audience">Who It&apos;s For</a>
               <a href="#top">Learning Studio</a>
+              <a href="#stories-title">Creator Stories</a>
             </div>
-            <div>
-              <b>Get Started</b>
-              <Link href="/workshop">Join Workshop</Link>
-              <a href="#journey">Explore Programs</a>
+            <div className="hp-footer-card">
+              <b>Next Step</b>
+              <p className="hp-footer-card-copy">
+                Join the 4-hour hands-on 3D printing workshop and start building.
+              </p>
+              <Link className="hp-footer-cta" href="/workshop">
+                Join Workshop <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
 
           <div className="hp-shell hp-copy">
-            <span>© 2026 3D Printing Millionaire. All rights reserved.</span>
-            <a href="#top">Back to top ↑</a>
+            <div className="hp-copy-meta">
+              <span>© 2026 3D Printing Millionaire. All rights reserved.</span>
+              <span className="hp-copy-sep" aria-hidden="true">•</span>
+              <span className="hp-copy-note">Educational workshop; outcomes depend on effort &amp; execution.</span>
+            </div>
+            <a className="hp-back-top" href="#top" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <span className="hp-back-top-arrow" aria-hidden="true">↑</span>
+            </a>
           </div>
 
-          <div className="hp-footer-word" aria-hidden="true">
-            3D Printing Millionaire
+          <div className="hp-shell hp-footer-word-wrap" aria-hidden="true">
+            <div className="hp-footer-word">3D Printing Millionaire</div>
           </div>
         </footer>
       </div>
