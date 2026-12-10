@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { DEVICE_SCREENS, EDITORIAL_STORIES, SKILLS, TECH_AREAS } from './data';
 import { Brand } from './HeroSection';
+import { SiteFooter } from './SiteFooter';
 
 export function ToolRows() {
   return (
@@ -221,86 +221,7 @@ export function DevicesAndFooterSection() {
       </section>
 
       {/* Sections 13 & 14: Continuous Dark Conversion CTA & Atmospheric Footer */}
-      <div className="hp-closing">
-        <div className="hp-closing-columns" aria-hidden="true" />
-        <div className="hp-closing-glow" aria-hidden="true" />
-
-        <section className="hp-final" aria-labelledby="closing-title">
-          <div className="hp-shell">
-            <h2 id="closing-title">
-              Ready to Turn Your Ideas Into <strong>Reality?</strong>
-            </h2>
-            <p>
-              Take the next step towards understanding 3D printing, developing practical skills and
-              exploring what you can create.
-            </p>
-            <div className="hp-actions">
-              <Link className="hp-btn" href="/workshop">
-                Join the Workshop
-              </Link>
-              <a className="hp-btn outline" href="#journey">
-                Explore Programs
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <footer className="hp-footer" aria-label="Site footer">
-          <div className="hp-footer-topline" aria-hidden="true" />
-          <div className="hp-shell hp-footer-grid">
-            <div className="hp-footer-brand">
-              <Brand light />
-              <p>
-                Explore 3D printing, practical product creation and entrepreneurial opportunities
-                built for makers and creators.
-              </p>
-              <span className="hp-footer-pill">
-                <span className="hp-footer-dot" aria-hidden="true" />
-                4-Hour Intensive • Practical 3D Printing
-              </span>
-            </div>
-            <div>
-              <b>Programs</b>
-              <a href="#journey">Learning Journey</a>
-              <a href="#journey">Design &amp; CAD</a>
-              <a href="#journey">Print &amp; Create</a>
-              <a href="#audience">Who It&apos;s For</a>
-            </div>
-            <div>
-              <b>Resources</b>
-              <a href="#tools">Tools &amp; Technology</a>
-              <a href="#journey">Material Guide</a>
-              <a href="#top">Learning Studio</a>
-              <a href="#stories-title">Creator Stories</a>
-            </div>
-            <div className="hp-footer-card">
-              <b>Next Step</b>
-              <p className="hp-footer-card-copy">
-                Join the 4-hour hands-on 3D printing workshop and start building.
-              </p>
-              <Link className="hp-footer-cta" href="/workshop">
-                Join Workshop <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="hp-shell hp-copy">
-            <div className="hp-copy-meta">
-              <span>© 2026 3D Printing Millionaire. All rights reserved.</span>
-              <span className="hp-copy-sep" aria-hidden="true">•</span>
-              <span className="hp-copy-note">Educational workshop; outcomes depend on effort &amp; execution.</span>
-            </div>
-            <a className="hp-back-top" href="#top" aria-label="Back to top of page">
-              <span>Back to top</span>
-              <span className="hp-back-top-arrow" aria-hidden="true">↑</span>
-            </a>
-          </div>
-
-          <div className="hp-shell hp-footer-word-wrap" aria-hidden="true">
-            <div className="hp-footer-word">3D Printing Millionaire</div>
-          </div>
-        </footer>
-      </div>
+      <SiteFooter backToTopHref="#top" />
     </>
   );
 }

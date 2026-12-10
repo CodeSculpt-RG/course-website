@@ -93,27 +93,27 @@ export function DarkShowcaseSection() {
                     <svg viewBox="0 0 180 110" aria-hidden="true" fill="none">
                       <defs>
                         <linearGradient id="cadFill" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.26" />
-                          <stop offset="100%" stopColor="#303af3" stopOpacity="0.06" />
+                          <stop offset="0%" stopColor="#9865FF" stopOpacity="0.28" />
+                          <stop offset="100%" stopColor="#6F00FF" stopOpacity="0.08" />
                         </linearGradient>
                       </defs>
                       {/* Dimension guides */}
-                      <line x1="34" y1="14" x2="146" y2="14" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" opacity="0.7" />
-                      <circle cx="34" cy="14" r="2" fill="#38bdf8" />
-                      <circle cx="146" cy="14" r="2" fill="#38bdf8" />
+                      <line x1="34" y1="14" x2="146" y2="14" stroke="#E0AF64" strokeWidth="1" strokeDasharray="3 3" opacity="0.8" />
+                      <circle cx="34" cy="14" r="2" fill="#E0AF64" />
+                      <circle cx="146" cy="14" r="2" fill="#E0AF64" />
                       {/* Isometric Enclosure */}
                       <g className="hp-cad-float">
                         <path
                           className="hp-cad-wire"
                           d="M42 36L90 18L138 36V76L90 94L42 76V36Z"
                           fill="url(#cadFill)"
-                          stroke="#60a5fa"
+                          stroke="#9865FF"
                           strokeWidth="1.6"
                         />
-                        <path d="M42 36L90 54L138 36M90 54V94" stroke="#38bdf8" strokeWidth="1.4" />
+                        <path d="M42 36L90 54L138 36M90 54V94" stroke="#C7A3FF" strokeWidth="1.4" />
                         <path
                           d="M60 44L90 32L120 44L90 56L60 44Z"
-                          stroke="#93c5fd"
+                          stroke="#E0AF64"
                           strokeWidth="1"
                           strokeDasharray="3 2"
                         />
@@ -145,18 +145,18 @@ export function DarkShowcaseSection() {
                       <line x1="24" y1="34" x2="166" y2="34" stroke="#475569" strokeWidth="2" />
                       {/* Nozzle Carriage */}
                       <g className="hp-print-nozzle">
-                        <rect x="82" y="24" width="26" height="16" rx="4" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.4" />
-                        <path d="M90 40h10l-3 8h-4l-3-8z" fill="#38bdf8" />
-                        <circle className="hp-nozzle-glow" cx="95" cy="51" r="4" fill="#38bdf8" />
+                        <rect x="82" y="24" width="26" height="16" rx="4" fill="#131628" stroke="#9865FF" strokeWidth="1.4" />
+                        <path d="M90 40h10l-3 8h-4l-3-8z" fill="#9865FF" />
+                        <circle className="hp-nozzle-glow" cx="95" cy="51" r="4" fill="#E0AF64" />
                       </g>
                       {/* Progressive Staggered Build Layers */}
                       <g className="hp-print-layers" strokeWidth="2.8" strokeLinecap="round">
-                        <line x1="56" y1="90" x2="134" y2="90" stroke="#3b82f6" />
-                        <line x1="59" y1="84" x2="131" y2="84" stroke="#3b82f6" />
-                        <line x1="62" y1="78" x2="128" y2="78" stroke="#60a5fa" />
-                        <line x1="65" y1="72" x2="125" y2="72" stroke="#60a5fa" />
-                        <line x1="68" y1="66" x2="122" y2="66" stroke="#38bdf8" />
-                        <line x1="71" y1="60" x2="119" y2="60" stroke="#34d399" />
+                        <line x1="56" y1="90" x2="134" y2="90" stroke="#6F00FF" />
+                        <line x1="59" y1="84" x2="131" y2="84" stroke="#6F00FF" />
+                        <line x1="62" y1="78" x2="128" y2="78" stroke="#8B35FF" />
+                        <line x1="65" y1="72" x2="125" y2="72" stroke="#8B35FF" />
+                        <line x1="68" y1="66" x2="122" y2="66" stroke="#9865FF" />
+                        <line x1="71" y1="60" x2="119" y2="60" stroke="#E0AF64" />
                       </g>
                     </svg>
                   </div>

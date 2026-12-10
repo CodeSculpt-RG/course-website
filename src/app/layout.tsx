@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Homemade_Apple, Inter, Poppins } from 'next/font/google';
 import './globals.css';
 
 const poppins = Poppins({
@@ -13,6 +13,13 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['200', '300', '400', '500', '600', '700'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const homemadeApple = Homemade_Apple({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-homemade-apple',
   display: 'swap',
 });
 
@@ -35,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${inter.variable}`}
+      className={`${poppins.variable} ${inter.variable} ${homemadeApple.variable}`}
     >
       <body className="antialiased">{children}</body>
     </html>
