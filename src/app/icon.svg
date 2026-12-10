@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#141210" />
-  <rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="#C9932F" stroke-width="1.5" />
-  <text x="16" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#F2CF74">SF</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <g transform="translate(16 16) rotate(30) translate(-13 -13)">
+    <rect x="1.25" y="1.25" width="14.5" height="14.5" rx="3" stroke="#303AF3" stroke-width="2.5" />
+    <rect x="7.25" y="5.25" width="14.5" height="14.5" rx="3" stroke="#303AF3" stroke-width="2.5" />
+    <rect x="4.25" y="9.25" width="14.5" height="14.5" rx="3" stroke="#38BDF8" stroke-width="2.5" />
+  </g>
 </svg>
