@@ -69,19 +69,57 @@ export function CourseLandingPage() {
             </div>
 
             <div className="sw5-rate">
-              <div>
-                5-hour Practical Course
-                <small>Step-by-step from beginner to launch</small>
+              <div className="sw5-rate-card">
+                <span className="sw5-rate-icon" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                    <rect x="4" y="5" width="28" height="25" rx="3" stroke="#F2B93B" strokeWidth="2.2" />
+                    <path d="M4 11H32" stroke="#F2B93B" strokeWidth="2" />
+                    <path d="M18 11V16" stroke="#F2B93B" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M15 16H21L19.5 19.5H16.5L15 16Z" fill="#F2B93B" />
+                    <path d="M18 20L23 22.75V27.25L18 30L13 27.25V22.75L18 20Z" stroke="#F2B93B" strokeWidth="1.8" strokeLinejoin="round" />
+                    <path d="M13 22.75L18 25.5L23 22.75M18 25.5V30" stroke="#F2B93B" strokeWidth="1.6" strokeLinejoin="round" />
+                    <path d="M7 30H29" stroke="#F2B93B" strokeWidth="2.2" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <div className="sw5-rate-body">
+                  <span className="sw5-rate-title">Live 3D Printing</span>
+                  <span className="sw5-rate-gold">Millionaire Business Program</span>
+                </div>
               </div>
-              <div>
-                Home Manufacturing
-                <small>Start with 1 machine, no factory needed</small>
+
+              <div className="sw5-rate-card">
+                <span className="sw5-rate-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="6" width="24" height="22" rx="3.5" stroke="#F2B93B" strokeWidth="2.2" />
+                    <path d="M10 3.5V7.5M22 3.5V7.5M4 12H28" stroke="#F2B93B" strokeWidth="2.2" strokeLinecap="round" />
+                    <rect x="8.5" y="15.5" width="3" height="3" rx="0.7" fill="#F2B93B" />
+                    <rect x="14.5" y="15.5" width="3" height="3" rx="0.7" fill="#F2B93B" />
+                    <rect x="20.5" y="15.5" width="3" height="3" rx="0.7" fill="#F2B93B" />
+                    <rect x="8.5" y="21" width="3" height="3" rx="0.7" fill="#F2B93B" />
+                    <rect x="14.5" y="21" width="3" height="3" rx="0.7" fill="#F2B93B" />
+                    <rect x="20.5" y="21" width="3" height="3" rx="0.7" fill="#F2B93B" />
+                  </svg>
+                </span>
+                <div className="sw5-rate-body">
+                  <span className="sw5-rate-title">18 December 2026</span>
+                  <span className="sw5-rate-meta">
+                    <span>Live Session</span>
+                    <span className="sw5-live-badge">
+                      <span className="sw5-live-dot" aria-hidden="true" />
+                      LIVE
+                    </span>
+                  </span>
+                </div>
               </div>
             </div>
 
-            <p className="sw5-att">
-              Designed for aspiring entrepreneurs, working professionals, students, and makers.
-            </p>
+            <div className="sw5-att-line">
+              <span className="sw5-att-rule" aria-hidden="true" />
+              <p className="sw5-att">
+                From 3D Printer to a Profitable Manufacturing Business — Live, Step-by-Step.
+              </p>
+              <span className="sw5-att-rule sw5-att-rule-r" aria-hidden="true" />
+            </div>
           </div>
         </section>
 
