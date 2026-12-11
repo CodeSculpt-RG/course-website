@@ -2,60 +2,18 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import { STAGES } from './data';
+import { useEffect, useState } from 'react';
+import { Brand, SiteNavbar } from './SiteNavbar';
 
-export function Brand({ light = false }: { light?: boolean }) {
-  return (
-    <span className={`hp-brand ${light ? 'is-light' : ''}`}>
-      <i aria-hidden="true">
-        <b />
-        <b />
-        <b />
-      </i>
-      <span>
-        3D Printing<small>Millionaire</small>
-      </span>
-    </span>
-  );
-}
+export { Brand };
 
 interface HeroSectionProps {
   onSelectStage: (index: number) => void;
 }
 
 export function HeroSection({ onSelectStage }: HeroSectionProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
   const [activeSidebarNav, setActiveSidebarNav] = useState(0);
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    const onClickOutside = (e: MouseEvent) => {
-      if (!navRef.current?.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setDropdownOpen(false);
-        setMenuOpen(false);
-      }
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('click', onClickOutside);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('click', onClickOutside);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, []);
 
   // Cycle active workflow step (Design -> Prepare -> Print -> Review)
   useEffect(() => {
@@ -69,94 +27,7 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
 
   return (
     <>
-      <header className={`hp-nav-wrap ${scrolled ? 'is-floating' : ''}`}>
-        <nav className="hp-nav" ref={navRef} aria-label="Primary navigation">
-          <Link href="/" className="hp-logo" aria-label="3D Printing Millionaire home">
-            <Brand />
-          </Link>
-
-          <button
-            type="button"
-            className="hp-menu"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-expanded={menuOpen}
-            aria-controls="hp-links"
-            aria-label="Toggle navigation menu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-
-          <div className={`hp-links ${menuOpen ? 'open' : ''}`} id="hp-links">
-            <button
-              type="button"
-              className="hp-nav-drop-btn"
-              onClick={() => setDropdownOpen((o) => !o)}
-              aria-expanded={dropdownOpen}
-              aria-controls={dropdownOpen ? "hp-program-options" : undefined}
-            >
-              Programs
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-                <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          {dropdownOpen && (
-            <div className="hp-dropdown" id="hp-program-options">
-              <p>Explore the learning journey</p>
-              {STAGES.map((stage, i) => (
-                <button
-                  key={stage.id}
-                  type="button"
-                  onClick={() => {
-                    onSelectStage(i);
-                    setDropdownOpen(false);
-                    setMenuOpen(false);
-                    document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <i>0{i + 1}</i>
-                  <span>
-                    <strong>{stage.tabLabel}</strong>
-                    <small>{stage.tag}</small>
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-            <a href="#audience" onClick={() => setMenuOpen(false)}>
-              Who It&apos;s For
-            </a>
-            <a href="#journey" onClick={() => setMenuOpen(false)}>
-              How It Works
-            </a>
-            <a href="#tools" onClick={() => setMenuOpen(false)}>
-              Resources
-            </a>
-            <Link href="/workshop" onClick={() => setMenuOpen(false)}>
-              Workshops
-            </Link>
-            <div className="hp-mobile-actions">
-              <a className="hp-btn outline" href="#journey" onClick={() => setMenuOpen(false)}>
-                Explore Programs
-              </a>
-              <Link className="hp-btn" href="/workshop" onClick={() => setMenuOpen(false)}>
-                Join Workshop
-              </Link>
-            </div>
-          </div>
-
-          <div className="hp-nav-actions">
-            <a className="hp-btn outline" href="#journey">
-              Explore Programs
-            </a>
-            <Link className="hp-btn" href="/workshop">
-              Join Workshop
-            </Link>
-          </div>
-
-        </nav>
-      </header>
+      <SiteNavbar currentPath="/" onSelectStage={onSelectStage} />
 
       <section className="hp-hero" id="top">
         <div className="hp-hero-ambient" aria-hidden="true" />

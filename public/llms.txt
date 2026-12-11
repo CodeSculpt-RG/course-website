@@ -1,0 +1,19 @@
+# 3D Printing Millionaire
+
+> Practical 3D printing, CAD design, additive manufacturing, and home-based product business education.
+
+## Core Pages
+- `/`: Overview of the 3D Printing Millionaire learning platform, 4-stage workflow (Learn, Design, Print, Build), and technology ecosystem.
+- `/workshop`: 5-hour live practical masterclass covering business models, machine selection, filaments, costing/pricing, customer acquisition, and a 30-day launch roadmap.
+
+## Programs
+- `/programs/learning-journey`: Structured 4-stage learning progression from basics to product creation.
+- `/programs/design-cad`: CAD workflows, tolerances, and geometry rules for reliable printing.
+- `/programs/print-create`: Slicing settings, calibration, supports, and finishing.
+- `/programs/who-its-for`: Who the program serves (professionals, students, homemakers, shop owners, aspiring D2C founders).
+
+## Resources
+- `/resources/tools-technology`: Overview of desktop 3D printers, CAD software, and slicers.
+- `/resources/material-guide`: Filament and material comparison guide.
+- `/resources/learning-studio`: Learning format and studio breakdown.
+- `/resources/creator-stories`: How creators and small manufacturers apply 3D printing.

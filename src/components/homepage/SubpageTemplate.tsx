@@ -2,23 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { SUBPAGES, type SubpageConfig } from '@/config/subpages';
-import { Brand } from './HeroSection';
 import { SiteFooter } from './SiteFooter';
+import { SiteNavbar } from './SiteNavbar';
 import './homepage.css';
 
 export function SubpageTemplate({ page }: { page: SubpageConfig }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const relatedPages = page.relatedHrefs
     .map((href) => Object.values(SUBPAGES).find((p) => p.href === href))
     .filter((p): p is SubpageConfig => Boolean(p));
@@ -26,83 +15,10 @@ export function SubpageTemplate({ page }: { page: SubpageConfig }) {
   return (
     <div className="hp" id="subpage-top">
       {/* Shared Floating Pill Header */}
-      <header className={`hp-nav-wrap ${scrolled ? 'is-floating' : ''}`}>
-        <nav className="hp-nav" aria-label="Primary navigation">
-          <Link href="/" className="hp-logo" aria-label="3D Printing Millionaire home">
-            <Brand />
-          </Link>
-
-          <button
-            type="button"
-            className="hp-menu"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="hp-sub-links"
-            aria-label="Toggle navigation menu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-
-          <div className={`hp-links ${menuOpen ? 'open' : ''}`} id="hp-sub-links">
-            <Link
-              href="/programs/learning-journey"
-              className={page.href === '/programs/learning-journey' ? 'is-current' : ''}
-              aria-current={page.href === '/programs/learning-journey' ? 'page' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              Learning Journey
-            </Link>
-            <Link
-              href="/programs/design-cad"
-              className={page.href === '/programs/design-cad' ? 'is-current' : ''}
-              aria-current={page.href === '/programs/design-cad' ? 'page' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              Design &amp; CAD
-            </Link>
-            <Link
-              href="/programs/who-its-for"
-              className={page.href === '/programs/who-its-for' ? 'is-current' : ''}
-              aria-current={page.href === '/programs/who-its-for' ? 'page' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              Who It&apos;s For
-            </Link>
-            <Link
-              href="/resources/tools-technology"
-              className={page.href.startsWith('/resources') ? 'is-current' : ''}
-              aria-current={page.href.startsWith('/resources') ? 'page' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              Resources
-            </Link>
-            <Link href="/workshop" onClick={() => setMenuOpen(false)}>
-              Workshops
-            </Link>
-            <div className="hp-mobile-actions">
-              <Link className="hp-btn outline" href="/programs/learning-journey" onClick={() => setMenuOpen(false)}>
-                Explore Programs
-              </Link>
-              <Link className="hp-btn" href="/workshop" onClick={() => setMenuOpen(false)}>
-                Join Workshop
-              </Link>
-            </div>
-          </div>
-
-          <div className="hp-nav-actions">
-            <Link className="hp-btn outline" href="/programs/learning-journey">
-              Explore Programs
-            </Link>
-            <Link className="hp-btn" href="/workshop">
-              Join Workshop
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <SiteNavbar currentPath={page.href} />
 
       {/* Editorial Subpage Hero */}
+      <main>
       <section className="hp-subhero">
         <div className="hp-shell hp-subhero-grid">
           <div className="hp-subhero-copy">
@@ -213,7 +129,7 @@ export function SubpageTemplate({ page }: { page: SubpageConfig }) {
               <span>CONTINUE EXPLORING</span>
               <h2>Related Programs &amp; Resources</h2>
             </header>
-            <div className="hp-sub-cards">
+            <div className={`hp-sub-cards ${relatedPages.length === 2 ? 'is-two' : ''}`}>
               {relatedPages.map((rel) => (
                 <Link key={rel.href} href={rel.href} className="hp-sub-card hp-sub-link-card">
                   <span className="hp-sub-card-tag">{rel.category}</span>
@@ -228,6 +144,7 @@ export function SubpageTemplate({ page }: { page: SubpageConfig }) {
           </div>
         </section>
       ) : null}
+      </main>
 
       <SiteFooter backToTopHref="#subpage-top" />
     </div>

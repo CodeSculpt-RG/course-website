@@ -1,14 +1,23 @@
 import type { Metadata } from 'next';
-import { SUBPAGES } from '@/config/subpages';
+import { JsonLd } from '@/components/JsonLd';
 import { SubpageTemplate } from '@/components/homepage/SubpageTemplate';
+import { SUBPAGES } from '@/config/subpages';
+import { buildPageMetadata, getSubpageSchemas } from '@/lib/seo';
 
 const page = SUBPAGES['resources/material-guide'];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `${page.eyebrow} | 3D Printing Millionaire`,
   description: page.subtitle,
-};
+  path: page.href,
+  ogImage: page.heroImage,
+});
 
 export default function MaterialGuidePage() {
-  return <SubpageTemplate page={page} />;
+  return (
+    <>
+      <JsonLd data={getSubpageSchemas(page)} />
+      <SubpageTemplate page={page} />
+    </>
+  );
 }

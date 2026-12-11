@@ -128,7 +128,7 @@ export function DevicesAndFooterSection() {
                 <header>
                   <Brand />
                 </header>
-                <main>
+                <div className="hp-phone-body">
                   <div className="hp-phone-top">
                     <small>{screen.step}</small>
                     <span>{screen.badge}</span>
@@ -143,7 +143,7 @@ export function DevicesAndFooterSection() {
                       sizes="280px"
                     />
                   </div>
-                </main>
+                </div>
               </div>
             ))}
           </div>
